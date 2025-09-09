@@ -39,6 +39,6 @@ public class CambiosWikimediaHandler implements BackgroundEventHandler {
 
     @Override
     public void onError(Throwable throwable) {
-
+        logger.info(String.format("Error durante ejecución de handler: %s", throwable.getStackTrace()));
     }
 }

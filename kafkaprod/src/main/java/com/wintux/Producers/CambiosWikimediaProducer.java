@@ -21,12 +21,12 @@ public class CambiosWikimediaProducer {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void enviarMensaje() throws Exception{
+    public void enviarMensaje() throws InterruptedException{
         logger.info("Método enviarMensaje en ejecución");
         String topic = "cambios_recientes_de_wikimedia";
         // Para leer datos en tiempo real
         BackgroundEventHandler event = new CambiosWikimediaHandler(topic, kafkaTemplate);
-        String url = "https://stream.wikimedia.org/v2/stream/recentchange";
+        String url = "http://localhost:8094/orden";
         BackgroundEventSource.Builder builder = new BackgroundEventSource.Builder(event,
                 new EventSource.Builder(URI.create(url)));
         BackgroundEventSource eventSource = builder.build();

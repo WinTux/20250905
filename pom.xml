@@ -10,8 +10,10 @@
 	</parent>
 	<packaging>pom</packaging>
 	<modules>
+		<module>kafkaconsume</module>
 		<module>kafkaprod</module>
-	</modules>
+
+    </modules>
 	<groupId>com.wintux</groupId>
 	<artifactId>20250905</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
